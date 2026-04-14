@@ -9,120 +9,120 @@
   :root {
     --bg: #ffffff;
     --bg2: #f5f5f3;
-    --bg3: #eef5fb;
     --text: #1a1a18;
     --text2: #6b6b68;
     --border: rgba(0,0,0,0.12);
     --border2: rgba(0,0,0,0.2);
-    --info-bg: #eef5fb;
-    --info-text: #185fa5;
-    --info-border: rgba(24,95,165,0.3);
-    --radius-md: 8px;
-    --radius-lg: 12px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #1e1e1c;
       --bg2: #2a2a28;
-      --bg3: #1a2a3a;
       --text: #f0ede8;
       --text2: #9a9a96;
       --border: rgba(255,255,255,0.1);
       --border2: rgba(255,255,255,0.2);
-      --info-bg: #1a2a3a;
-      --info-text: #85b7eb;
-      --info-border: rgba(133,183,235,0.3);
     }
   }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg2); color: var(--text); min-height: 100vh; padding: 1.5rem 1rem 4rem; }
-  .wrap { max-width: 520px; margin: 0 auto; }
-  h1 { font-size: 26px; font-weight: 500; margin-bottom: 4px; }
-  .subtitle { font-size: 14px; color: var(--text2); margin-bottom: 2rem; }
-  .section-label { font-size: 11px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.75rem; }
-  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
-  .field { margin-bottom: 1rem; }
-  .field:last-child { margin-bottom: 0; }
-  label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
-  input[type=number], select {
-    width: 100%; padding: 10px 12px; font-size: 15px;
-    background: var(--bg2); border: 0.5px solid var(--border2);
-    border-radius: var(--radius-md); color: var(--text); outline: none;
-    transition: border-color 0.15s; appearance: none; -webkit-appearance: none;
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg2); color: var(--text);
+    min-height: 100vh; display: flex; align-items: flex-start;
+    justify-content: center; padding: 2rem 1rem 5rem;
   }
-  input[type=number]:focus, select:focus { border-color: var(--info-text); }
-  .sex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .sex-btn {
-    padding: 10px; font-size: 14px; border: 0.5px solid var(--border2);
-    border-radius: var(--radius-md); background: var(--bg2); color: var(--text2);
+  .outer {
+    width: 100%; max-width: 480px;
+    border-radius: 22px; padding: 2.5px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+  .inner { background: var(--bg); border-radius: 20px; padding: 1.75rem; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: var(--text2); margin-bottom: 1.75rem; }
+  .sec { font-size: 10px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+  input[type=number], select {
+    width: 100%; padding: 9px 12px; font-size: 14px;
+    background: var(--bg2); border: 0.5px solid var(--border2);
+    border-radius: 10px; color: var(--text);
+    outline: none; transition: border-color 0.15s;
+    appearance: none; -webkit-appearance: none;
+  }
+  input[type=number]:focus, select:focus { border-color: #764ba2; }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b68' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+  }
+  .sex-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .sb {
+    padding: 9px; font-size: 13px;
+    border: 0.5px solid var(--border2); border-radius: 10px;
+    background: var(--bg2); color: var(--text2);
     cursor: pointer; text-align: center; transition: all 0.15s; user-select: none;
   }
-  .sex-btn.active { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .calc-btn {
-    width: 100%; padding: 13px; font-size: 15px; font-weight: 500;
-    background: var(--info-text); color: #fff; border: none;
-    border-radius: var(--radius-md); cursor: pointer; margin-top: 0.5rem;
-    transition: opacity 0.15s;
+  .sb.active { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-color: transparent; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .divider { height: 0.5px; background: var(--border); margin: 1.25rem 0; }
+  .btn {
+    width: 100%; padding: 12px; font-size: 14px; font-weight: 500;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; border: none; border-radius: 10px;
+    cursor: pointer; margin-top: 1.25rem; transition: opacity 0.15s;
   }
-  .calc-btn:hover { opacity: 0.88; }
-  .error { font-size: 13px; color: #c0392b; margin-top: 0.5rem; display: none; }
+  .btn:hover { opacity: 0.88; }
+  .err { font-size: 12px; color: #c0392b; margin-top: 8px; display: none; }
   .results { margin-top: 1.5rem; display: none; }
-  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
-  .metric { background: var(--bg2); border-radius: var(--radius-md); padding: 1rem; text-align: center; }
-  .metric .val { font-size: 24px; font-weight: 500; color: var(--text); }
-  .metric .lbl { font-size: 12px; color: var(--text2); margin-top: 4px; }
-  .goal-grid { display: grid; gap: 8px; }
-  .goal-row {
+  .mrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .mc { background: var(--bg2); border-radius: 10px; padding: 14px; text-align: center; }
+  .mc .v { font-size: 22px; font-weight: 500; }
+  .mc .l { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .glist { display: grid; gap: 8px; }
+  .gr {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 0.9rem 1rem; background: var(--bg);
-    border: 0.5px solid var(--border); border-radius: var(--radius-md);
+    padding: 12px 14px; background: var(--bg2);
+    border: 0.5px solid var(--border); border-radius: 10px;
   }
-  .goal-row.highlight { background: var(--info-bg); border-color: var(--info-border); }
-  .goal-name { font-size: 14px; font-weight: 500; color: var(--text); }
-  .goal-row.highlight .goal-name { color: var(--info-text); }
-  .goal-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
-  .goal-row.highlight .goal-desc { color: var(--info-text); opacity: 0.75; }
-  .goal-kcal { font-size: 17px; font-weight: 500; color: var(--text); white-space: nowrap; margin-left: 12px; }
-  .goal-row.highlight .goal-kcal { color: var(--info-text); }
-  .footer { margin-top: 2.5rem; font-size: 12px; color: var(--text2); text-align: center; }
-  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b68' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+  .gr.hi { background: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(118,75,162,0.12)); border-color: rgba(118,75,162,0.3); }
+  .gn { font-size: 13px; font-weight: 500; }
+  .gr.hi .gn { background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .gd { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .gk { font-size: 15px; font-weight: 500; white-space: nowrap; margin-left: 12px; }
+  .gr.hi .gk { background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .footer { margin-top: 1.25rem; font-size: 11px; color: var(--text2); text-align: center; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Calculator calorii</h1>
-  <p class="subtitle">Calculează necesarul tău caloric zilnic</p>
+<div class="outer">
+  <div class="inner">
+    <h1>Calculator calorii</h1>
+    <p class="sub">Calculează necesarul tău caloric zilnic</p>
 
-  <div class="card">
-    <p class="section-label">Date personale</p>
-    <div class="field">
-      <label>Sex</label>
-      <div class="sex-row">
-        <div class="sex-btn active" id="btn-m" onclick="setSex('m')">Masculin</div>
-        <div class="sex-btn" id="btn-f" onclick="setSex('f')">Feminin</div>
-      </div>
+    <p class="sec">Date personale</p>
+    <div class="sex-row">
+      <div class="sb active" id="btn-m" onclick="setSex('m')">Masculin</div>
+      <div class="sb" id="btn-f" onclick="setSex('f')">Feminin</div>
     </div>
+
     <div class="field">
       <label for="age">Vârstă (ani)</label>
       <input type="number" id="age" min="10" max="100" placeholder="ex: 28">
     </div>
-    <div class="two-col">
+    <div class="two">
       <div class="field">
-        <label for="height">Înălțime (cm)</label>
-        <input type="number" id="height" min="100" max="250" placeholder="ex: 175">
+        <label for="ht">Înălțime (cm)</label>
+        <input type="number" id="ht" min="100" max="250" placeholder="ex: 175">
       </div>
       <div class="field">
-        <label for="weight">Greutate (kg)</label>
-        <input type="number" id="weight" min="30" max="300" placeholder="ex: 70">
+        <label for="wt">Greutate (kg)</label>
+        <input type="number" id="wt" min="30" max="300" placeholder="ex: 70">
       </div>
     </div>
-  </div>
 
-  <div class="card">
-    <p class="section-label">Nivel de activitate</p>
+    <div class="divider"></div>
+    <p class="sec">Nivel de activitate</p>
     <div class="field">
-      <label for="activity">Selectează nivelul tău</label>
-      <select id="activity">
+      <label for="act">Selectează nivelul tău</label>
+      <select id="act">
         <option value="1.2">Sedentar (fără sau puțin sport)</option>
         <option value="1.375">Ușor activ (sport 1–3 zile/săpt.)</option>
         <option value="1.55" selected>Moderat activ (sport 3–5 zile/săpt.)</option>
@@ -131,70 +131,58 @@
         <option value="2.3">Atlet profesionist</option>
       </select>
     </div>
-  </div>
 
-  <p class="error" id="error-msg">Te rugăm completează toate câmpurile corect.</p>
-  <button class="calc-btn" onclick="calculate()">Calculează</button>
+    <p class="err" id="err">Te rugăm completează toate câmpurile corect.</p>
+    <button class="btn" onclick="calc()">Calculează</button>
 
-  <div class="results" id="results">
-    <div class="metric-grid">
-      <div class="metric">
-        <div class="val" id="bmr-val">—</div>
-        <div class="lbl">BMR (kcal/zi)</div>
+    <div class="results" id="res">
+      <div class="mrow">
+        <div class="mc"><div class="v" id="vbmr">—</div><div class="l">BMR (kcal/zi)</div></div>
+        <div class="mc"><div class="v" id="vtdee">—</div><div class="l">Mentenanță (kcal/zi)</div></div>
       </div>
-      <div class="metric">
-        <div class="val" id="tdee-val">—</div>
-        <div class="lbl">Mentenanță (kcal/zi)</div>
-      </div>
+      <div class="glist" id="glist"></div>
+      <p class="footer">Formula Mifflin-St Jeor · Valori orientative</p>
     </div>
-    <div class="goal-grid" id="goal-grid"></div>
   </div>
-
-  <p class="footer">Formula Harris-Benedict · Valori orientative</p>
 </div>
 
 <script>
   let sex = 'm';
   function setSex(s) {
     sex = s;
-    document.getElementById('btn-m').className = 'sex-btn' + (s === 'm' ? ' active' : '');
-    document.getElementById('btn-f').className = 'sex-btn' + (s === 'f' ? ' active' : '');
+    document.getElementById('btn-m').className = 'sb' + (s === 'm' ? ' active' : '');
+    document.getElementById('btn-f').className = 'sb' + (s === 'f' ? ' active' : '');
   }
-  function calculate() {
+  function calc() {
     const age = parseFloat(document.getElementById('age').value);
-    const h   = parseFloat(document.getElementById('height').value);
-    const w   = parseFloat(document.getElementById('weight').value);
-    const act = parseFloat(document.getElementById('activity').value);
-    const err = document.getElementById('error-msg');
-    if (!age || !h || !w || isNaN(age) || isNaN(h) || isNaN(w) ||
-        age < 10 || age > 100 || h < 100 || h > 250 || w < 30 || w > 300) {
+    const h   = parseFloat(document.getElementById('ht').value);
+    const w   = parseFloat(document.getElementById('wt').value);
+    const act = parseFloat(document.getElementById('act').value);
+    const err = document.getElementById('err');
+    if (!age||!h||!w||isNaN(age)||isNaN(h)||isNaN(w)||age<10||age>100||h<100||h>250||w<30||w>300) {
       err.style.display = 'block'; return;
     }
     err.style.display = 'none';
-    let bmr;
-    if (sex === 'm') bmr = 66.5  + 13.75  * w + 5.003 * h - 6.75  * age;
-    else             bmr = 655.1 +  9.563 * w + 1.850 * h - 4.676 * age;
+    const s   = sex === 'm' ? 5 : -161;
+    const bmr = 10 * w + 6.25 * h - 5 * age + s;
     const tdee = bmr * act;
-    document.getElementById('bmr-val').textContent  = Math.round(bmr).toLocaleString('ro-RO');
-    document.getElementById('tdee-val').textContent = Math.round(tdee).toLocaleString('ro-RO');
+    document.getElementById('vbmr').textContent  = Math.round(bmr).toLocaleString('ro-RO');
+    document.getElementById('vtdee').textContent = Math.round(tdee).toLocaleString('ro-RO');
     const goals = [
-      { name: 'Deficit ușor',    desc: 'Slăbire lentă (~0.25 kg/săpt.)',  kcal: Math.round(tdee - 250), hi: false },
-      { name: 'Deficit moderat', desc: '~0.5 kg pe săptămână',            kcal: Math.round(tdee - 500), hi: false },
-      { name: 'Mentenanță',      desc: 'Menții greutatea actuală',         kcal: Math.round(tdee),       hi: true  },
-      { name: 'Surplus ușor',    desc: 'Creștere în masă musculară',       kcal: Math.round(tdee + 250), hi: false },
+      { n: 'Deficit ușor',    d: 'Slăbire lentă (~0.25 kg/săpt.)', k: Math.round(tdee - 250), hi: false },
+      { n: 'Deficit moderat', d: '~0.5 kg pe săptămână',           k: Math.round(tdee - 500), hi: false },
+      { n: 'Mentenanță',      d: 'Menții greutatea actuală',        k: Math.round(tdee),       hi: true  },
+      { n: 'Surplus ușor',    d: 'Creștere în masă musculară',      k: Math.round(tdee + 250), hi: false },
     ];
-    document.getElementById('goal-grid').innerHTML = goals.map(g => `
-      <div class="goal-row${g.hi ? ' highlight' : ''}">
-        <div>
-          <div class="goal-name">${g.name}</div>
-          <div class="goal-desc">${g.desc}</div>
-        </div>
-        <div class="goal-kcal">${g.kcal.toLocaleString('ro-RO')} kcal</div>
+    document.getElementById('glist').innerHTML = goals.map(g => `
+      <div class="gr${g.hi ? ' hi' : ''}">
+        <div><div class="gn">${g.n}</div><div class="gd">${g.d}</div></div>
+        <div class="gk">${g.k.toLocaleString('ro-RO')} kcal</div>
       </div>
     `).join('');
-    const res = document.getElementById('results');
-    res.style.display = 'block';
-    setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    const r = document.getElementById('res');
+    r.style.display = 'block';
+    setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
   }
 </script>
 </body>
