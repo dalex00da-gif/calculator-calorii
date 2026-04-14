@@ -41,14 +41,14 @@
   .sec { font-size: 10px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
   .field { margin-bottom: 14px; }
   label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
-  input[type=number], select {
+  input[type=number], input[type=email], select {
     width: 100%; padding: 9px 12px; font-size: 14px;
     background: var(--bg2); border: 0.5px solid var(--border2);
     border-radius: 10px; color: var(--text);
     outline: none; transition: border-color 0.15s;
     appearance: none; -webkit-appearance: none;
   }
-  input[type=number]:focus, select:focus { border-color: #764ba2; }
+  input[type=number]:focus, input[type=email]:focus, select:focus { border-color: #764ba2; }
   select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b68' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
@@ -70,7 +70,31 @@
     cursor: pointer; margin-top: 1.25rem; transition: opacity 0.15s;
   }
   .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .err { font-size: 12px; color: #c0392b; margin-top: 8px; display: none; }
+
+  .email-gate { display: none; margin-top: 1.5rem; }
+  .gate-card {
+    background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(118,75,162,0.08));
+    border: 0.5px solid rgba(118,75,162,0.25);
+    border-radius: 14px; padding: 1.25rem;
+  }
+  .gate-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .gate-sub { font-size: 12px; color: var(--text2); margin-bottom: 14px; }
+  .gate-row { display: flex; gap: 8px; }
+  .gate-row input { flex: 1; }
+  .gate-btn {
+    padding: 9px 16px; font-size: 13px; font-weight: 500;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; border: none; border-radius: 10px;
+    cursor: pointer; white-space: nowrap; transition: opacity 0.15s;
+  }
+  .gate-btn:hover { opacity: 0.88; }
+  .gate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .gate-note { font-size: 11px; color: var(--text2); margin-top: 8px; text-align: center; }
+  .gate-err { font-size: 12px; color: #c0392b; margin-top: 6px; display: none; }
+  .gate-success { font-size: 13px; color: #27ae60; margin-top: 8px; display: none; text-align: center; }
+
   .results { margin-top: 1.5rem; display: none; }
   .mrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .mc { background: var(--bg2); border-radius: 10px; padding: 14px; text-align: center; }
@@ -99,8 +123,8 @@
 
     <p class="sec">Date personale</p>
     <div class="sex-row">
-      <div class="sb active" id="btn-m" onclick="setSex('m')">Masculin</div>
-      <div class="sb" id="btn-f" onclick="setSex('f')">Feminin</div>
+      <div class="sb active" id="btn-m" onclick="setSex('m')">Barbat</div>
+      <div class="sb" id="btn-f" onclick="setSex('f')">Femeie</div>
     </div>
 
     <div class="field">
@@ -133,7 +157,21 @@
     </div>
 
     <p class="err" id="err">Te rugăm completează toate câmpurile corect.</p>
-    <button class="btn" onclick="calc()">Calculează</button>
+    <button class="btn" onclick="handleCalculate()">Calculează</button>
+
+    <div class="email-gate" id="email-gate">
+      <div class="gate-card">
+        <p class="gate-title">Rezultatele tale sunt gata!</p>
+        <p class="gate-sub">Introdu emailul tău pentru a le vedea — îți trimitem și un rezumat.</p>
+        <div class="gate-row">
+          <input type="email" id="email-input" placeholder="email@exemplu.com">
+          <button class="gate-btn" id="gate-btn" onclick="handleEmailSubmit()">Vezi rezultatele</button>
+        </div>
+        <p class="gate-err" id="gate-err">Te rugăm introdu un email valid.</p>
+        <p class="gate-success" id="gate-success">Email salvat! Se afișează rezultatele...</p>
+        <p class="gate-note">Fără spam. Te poți dezabona oricând.</p>
+      </div>
+    </div>
 
     <div class="results" id="res">
       <div class="mrow">
@@ -148,38 +186,91 @@
 
 <script>
   let sex = 'm';
+  let bmrVal = 0, tdeeVal = 0;
+
   function setSex(s) {
     sex = s;
     document.getElementById('btn-m').className = 'sb' + (s === 'm' ? ' active' : '');
     document.getElementById('btn-f').className = 'sb' + (s === 'f' ? ' active' : '');
   }
-  function calc() {
+
+  function handleCalculate() {
     const age = parseFloat(document.getElementById('age').value);
     const h   = parseFloat(document.getElementById('ht').value);
     const w   = parseFloat(document.getElementById('wt').value);
     const act = parseFloat(document.getElementById('act').value);
     const err = document.getElementById('err');
+
     if (!age||!h||!w||isNaN(age)||isNaN(h)||isNaN(w)||age<10||age>100||h<100||h>250||w<30||w>300) {
       err.style.display = 'block'; return;
     }
     err.style.display = 'none';
-    const s   = sex === 'm' ? 5 : -161;
-    const bmr = 10 * w + 6.25 * h - 5 * age + s;
-    const tdee = bmr * act;
-    document.getElementById('vbmr').textContent  = Math.round(bmr).toLocaleString('ro-RO');
-    document.getElementById('vtdee').textContent = Math.round(tdee).toLocaleString('ro-RO');
+
+    const s = sex === 'm' ? 5 : -161;
+    bmrVal  = 10 * w + 6.25 * h - 5 * age + s;
+    tdeeVal = bmrVal * act;
+
+    const gate = document.getElementById('email-gate');
+    gate.style.display = 'block';
+    setTimeout(() => gate.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+
+  async function handleEmailSubmit() {
+    const emailInput = document.getElementById('email-input');
+    const gateErr    = document.getElementById('gate-err');
+    const gateOk     = document.getElementById('gate-success');
+    const gateBtn    = document.getElementById('gate-btn');
+    const email      = emailInput.value.trim();
+
+    if (!email || !email.includes('@')) {
+      gateErr.style.display = 'block'; return;
+    }
+    gateErr.style.display = 'none';
+    gateBtn.disabled = true;
+    gateBtn.textContent = 'Se trimite...';
+
+    try {
+      const res = await fetch('/.netlify/functions/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || 'Eroare.');
+
+      gateOk.style.display = 'block';
+      gateBtn.textContent = 'Trimis!';
+
+      setTimeout(() => showResults(), 1000);
+
+    } catch (e) {
+      gateErr.textContent = e.message || 'Eroare. Încearcă din nou.';
+      gateErr.style.display = 'block';
+      gateBtn.disabled = false;
+      gateBtn.textContent = 'Vezi rezultatele';
+    }
+  }
+
+  function showResults() {
+    document.getElementById('email-gate').style.display = 'none';
+    document.getElementById('vbmr').textContent  = Math.round(bmrVal).toLocaleString('ro-RO');
+    document.getElementById('vtdee').textContent = Math.round(tdeeVal).toLocaleString('ro-RO');
+
     const goals = [
-      { n: 'Deficit ușor',    d: 'Slăbire lentă (~0.25 kg/săpt.)', k: Math.round(tdee - 250), hi: false },
-      { n: 'Deficit moderat', d: '~0.5 kg pe săptămână',           k: Math.round(tdee - 500), hi: false },
-      { n: 'Mentenanță',      d: 'Menții greutatea actuală',        k: Math.round(tdee),       hi: true  },
-      { n: 'Surplus ușor',    d: 'Creștere în masă musculară',      k: Math.round(tdee + 250), hi: false },
+      { n: 'Deficit ușor',    d: 'Slăbire lentă (~0.25 kg/săpt.)', k: Math.round(tdeeVal - 250), hi: false },
+      { n: 'Deficit moderat', d: '~0.5 kg pe săptămână',           k: Math.round(tdeeVal - 500), hi: false },
+      { n: 'Mentenanță',      d: 'Menții greutatea actuală',        k: Math.round(tdeeVal),       hi: true  },
+      { n: 'Surplus ușor',    d: 'Creștere în masă musculară',      k: Math.round(tdeeVal + 250), hi: false },
     ];
+
     document.getElementById('glist').innerHTML = goals.map(g => `
       <div class="gr${g.hi ? ' hi' : ''}">
         <div><div class="gn">${g.n}</div><div class="gd">${g.d}</div></div>
         <div class="gk">${g.k.toLocaleString('ro-RO')} kcal</div>
       </div>
     `).join('');
+
     const r = document.getElementById('res');
     r.style.display = 'block';
     setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
